@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1a56db">
+<title>Musofirlar 🌍</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{height:100%;height:100dvh;height:-webkit-fill-available;overflow:hidden}
+body{
+  font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,sans-serif;
+  background:#f0f4f8;color:#0d1b2e;
+  transition:background .25s,color .25s;
+  overscroll-behavior:none;
+  overflow:hidden;
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  height:100dvh;
+  font-weight:500;
+}
+h1,h2,h3,button,input,select,textarea{font-family:inherit}
+#app{
+  display:flex;flex-direction:column;
+  width:100%;
+  height:100%;
+  height:100dvh;
+  position:fixed;
+  inset:0;
+  padding-top:env(safe-area-inset-top,0px);
+  overflow:hidden;
+}
+.hdr{
+  background:#fff;border-bottom:1px solid #dde3ec;
+  padding:10px 14px;
+  display:flex;align-items:center;gap:10px;
+  flex-shrink:0;z-index:30;
+}
+.hdr-info{flex:1;min-width:0}
+.hdr-info h1{font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.2px}
+.hdr-info p{font-size:11px;font-weight:600;color:#5a6a7e;margin-top:1px}
+.hdr-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.lsw{display:flex;border:1.5px solid #dde3ec;border-radius:22px;overflow:hidden;background:#f0f4f8}
+.lbtn{padding:4px 10px;font-size:11px;font-weight:800;letter-spacing:.3px;border:none;background:transparent;color:#5a6a7e;cursor:pointer;transition:.15s}
+.lbtn.on{background:#1a56db;color:#fff}
+.dbtn{width:32px;height:32px;border-radius:50%;border:1.5px solid #dde3ec;background:#f0f4f8;color:#0d1b2e;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s;flex-shrink:0}
+.dbtn:active{transform:scale(.85)}
+.filters{background:#fff;border-bottom:1px solid #dde3ec;flex-shrink:0;z-index:20}
+.tabs{display:flex;gap:6px;padding:8px 14px 0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;padding:5px 14px;border-radius:22px;font-size:12px;font-weight:700;border:1.5px solid #dde3ec;background:#f0f4f8;color:#5a6a7e;cursor:pointer;transition:.15s;white-space:nowrap}
+.tab.on{background:#1a56db;border-color:#1a56db;color:#fff}
+.rlbl{font-size:10px;font-weight:800;letter-spacing:.6px;color:#5a6a7e;padding:8px 14px 4px;text-transform:uppercase}
+.chips{display:flex;gap:6px;padding:0 14px 10px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:5px 12px;border-radius:22px;font-size:11px;font-weight:700;border:1.5px solid #dde3ec;background:#f0f4f8;color:#5a6a7e;cursor:pointer;transition:.15s;white-space:nowrap}
+.chip.on{background:#e8f0fe;border-color:#1a56db;color:#1a56db}
+.scrl{
+  flex:1;
+  overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  padding:12px 12px calc(16px + env(safe-area-inset-bottom,0px));
+  display:flex;flex-direction:column;gap:12px;
+}
+.card{background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,.09);overflow:hidden;cursor:pointer;transition:transform .13s}
+.card:active{transform:scale(.975)}
+.cimg{position:relative;width:100%;height:200px;overflow:hidden;background:#dde3ec;flex-shrink:0}
+.cimg img{width:100%;height:100%;object-fit:cover;display:block}
+.noimg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:48px;color:#5a6a7e}
+.cimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.02) 30%,rgba(0,0,0,.45) 100%);pointer-events:none}
+.price-ov{position:absolute;bottom:10px;right:10px;z-index:2;background:rgba(0,0,0,.62);color:#fff;font-size:15px;font-weight:900;padding:5px 12px;border-radius:12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.bdg{position:absolute;top:10px;right:10px;z-index:2;padding:4px 10px;border-radius:22px;font-size:11px;font-weight:800;color:#fff}
+.bdg.ijara,.bdg.tolik{background:#15803d}
+.bdg.sotish,.bdg.yarim{background:#1a56db}
+.bnew{position:absolute;top:10px;left:10px;z-index:2;background:#d97706;padding:4px 9px;border-radius:22px;font-size:11px;font-weight:800;color:#fff}
+.icnt{position:absolute;bottom:10px;left:10px;z-index:2;background:rgba(0,0,0,.58);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:12px}
+.cbody{padding:12px 13px 13px}
+.ctitle{font-size:15px;font-weight:800;margin-bottom:6px;letter-spacing:-.1px}
+.cmeta{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;font-weight:600;color:#5a6a7e;margin-bottom:8px}
+.cmeta b{color:#0d1b2e;font-weight:700}
+.caddr{font-size:12px;font-weight:600;color:#5a6a7e;margin-bottom:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cfoot{display:flex;justify-content:space-between;align-items:center}
+.cauthor,.cdate{font-size:11px;font-weight:600;color:#5a6a7e}
+.bcall{width:100%;padding:12px;background:#1a56db;color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;margin-top:11px;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .15s}
+.bcall:active{background:#1648c0}
+.btg{width:100%;padding:12px;background:#229ED9;color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;margin-top:9px;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .15s}
+.btg:active{background:#1c87ba}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 20px;color:#5a6a7e;text-align:center}
+.empty .ico{font-size:56px;margin-bottom:14px}
+.empty p{font-size:14px;font-weight:600}
+.ldr{display:flex;flex-direction:column;align-items:center;padding:50px 20px;color:#5a6a7e;font-size:13px;font-weight:600}
+.spin{width:30px;height:30px;border:3px solid #dde3ec;border-top-color:#1a56db;border-radius:50%;animation:spin .75s linear infinite;margin-bottom:14px}
+to{transform:rotate(360deg)}
+.mover{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;align-items:flex-end;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.mover.open{display:flex}
+.mdl{background:#fff;border-radius:24px 24px 0 0;width:100%;max-height:93vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 16px calc(28px + env(safe-area-inset-bottom,0px));animation:up .22s cubic-bezier(.4,0,.2,1);position:relative}
+from{transform:translateY(100%)}
+to{transform:translateY(0)}
+.mhdl{width:40px;height:4px;background:#dde3ec;border-radius:2px;margin:0 auto 18px}
+.mclose{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;background:#f0f4f8;border:1.5px solid #dde3ec;font-size:13px;cursor:pointer;color:#0d1b2e;display:flex;align-items:center;justify-content:center}
+.mtitle{font-size:20px;font-weight:900;margin-bottom:6px;letter-spacing:-.3px}
+.mprice{font-size:26px;font-weight:900;color:#1a56db;margin-bottom:14px}
+.mmeta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.mtag{padding:5px 13px;background:#f0f4f8;border-radius:22px;font-size:12px;font-weight:700;color:#5a6a7e}
+.msec{margin-bottom:14px}
+.msub{font-size:13px;font-weight:600;color:#5a6a7e;margin-bottom:14px}
+.msec h3{font-size:11px;color:#5a6a7e;font-weight:800;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.msec p{font-size:14px;font-weight:500;line-height:1.7}
+.mimgs{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;scrollbar-width:none}
+.mimgs::-webkit-scrollbar{display:none}
+.mimgs img{flex-shrink:0;width:210px;height:145px;object-fit:cover;border-radius:12px}
+.disc{margin-top:16px;padding:11px 13px;border-radius:12px;background:rgba(217,119,6,.12);border:1px solid rgba(217,119,6,.35);font-size:11.5px;line-height:1.55;color:#92400e;font-weight:700}
+.dk .disc{background:rgba(217,119,6,.18);color:#fbbf24}
+.navbar{
+  display:flex;flex-shrink:0;background:#fff;border-top:1px solid #dde3ec;
+  padding-bottom:env(safe-area-inset-bottom,0px);z-index:40;
+}
+.navbtn{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  padding:9px 4px 8px;background:none;border:none;cursor:pointer;color:#5a6a7e;
+  font-size:10.5px;font-weight:700;transition:.15s;
+}
+.navbtn .ni{font-size:21px;line-height:1}
+.navbtn.on{color:#1a56db}
+.form-wrap{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.fgrp{margin-bottom:16px}
+.fgrp label{display:block;font-size:11px;font-weight:800;color:#5a6a7e;text-transform:uppercase;letter-spacing:.4px;margin-bottom:7px}
+.fgrp input,.fgrp textarea,.fgrp select{
+  width:100%;padding:12px 13px;border-radius:12px;border:1.5px solid #dde3ec;
+  background:#f0f4f8;color:#0d1b2e;font-size:14px;font-weight:600;font-family:inherit;
+}
+.fgrp textarea{resize:vertical;min-height:90px;font-weight:500;line-height:1.5}
+.typesw{display:flex;gap:8px;margin-bottom:18px}
+.typebtn{flex:1;padding:13px;border-radius:12px;border:1.5px solid #dde3ec;background:#f0f4f8;color:#5a6a7e;font-size:13px;font-weight:800;cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center;gap:6px}
+.typebtn.on{background:#e8f0fe;border-color:#1a56db;color:#1a56db}
+.fsubmit{width:100%;padding:14px;background:#1a56db;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;margin-top:6px}
+.fsubmit:active{background:#1648c0}
+.fnote{font-size:11.5px;font-weight:600;color:#5a6a7e;line-height:1.5;margin-top:10px;text-align:center}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(78px + env(safe-area-inset-bottom,0px));background:#15803d;color:#fff;padding:13px 16px;border-radius:12px;font-size:13px;font-weight:700;text-align:center;z-index:300;box-shadow:0 4px 18px rgba(0,0,0,.25);display:none}
+.toast.show{display:block;animation:toastup .25s ease}
+from{opacity:0;transform:translateY(10px)}
+to{opacity:1;transform:translateY(0)}
+/* === DARK MODE OVERRIDES (no CSS variables, explicit values) === */
+.dk body{background:#08111f;color:#e4eaf5}
+.dk .hdr{background:#101e33;border-bottom:1px solid #1e304d}
+.dk .hdr-info p{color:#7a90b0}
+.dk .lsw{border:1.5px solid #1e304d;background:#08111f}
+.dk .lbtn{color:#7a90b0}
+.dk .dbtn{border:1.5px solid #1e304d;background:#08111f;color:#e4eaf5}
+.dk .filters{background:#101e33;border-bottom:1px solid #1e304d}
+.dk .tab{border:1.5px solid #1e304d;background:#08111f;color:#7a90b0}
+.dk .rlbl{color:#7a90b0}
+.dk .chip{border:1.5px solid #1e304d;background:#08111f;color:#7a90b0}
+.dk .chip.on{background:#162440}
+.dk .card{background:#101e33;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+.dk .cimg{background:#1e304d}
+.dk .noimg{color:#7a90b0}
+.dk .cmeta{color:#7a90b0}
+.dk .cmeta b{color:#e4eaf5}
+.dk .caddr{color:#7a90b0}
+.dk .cauthor, .dk .cdate{color:#7a90b0}
+.dk .empty{color:#7a90b0}
+.dk .ldr{color:#7a90b0}
+.dk .spin{border:3px solid #1e304d}
+.dk .mdl{background:#101e33}
+.dk .mhdl{background:#1e304d}
+.dk .mclose{background:#08111f;border:1.5px solid #1e304d;color:#e4eaf5}
+.dk .mtag{background:#08111f;color:#7a90b0}
+.dk .msec h3{color:#7a90b0}
+.dk .msub{color:#7a90b0}
+.dk .navbar{background:#101e33;border-top:1px solid #1e304d}
+.dk .navbtn{color:#7a90b0}
+.dk .fgrp label{color:#7a90b0}
+.dk .fgrp input, .dk .fgrp textarea, .dk .fgrp select{border:1.5px solid #1e304d;background:#08111f;color:#e4eaf5}
+.dk .typebtn{border:1.5px solid #1e304d;background:#08111f;color:#7a90b0}
+.dk .typebtn.on{background:#162440}
+.dk .fnote{color:#7a90b0}
+body.dk{background:#08111f;color:#e4eaf5}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="hdr">
+    <div class="hdr-info">
+      <h1 id="ht">🏠 Уй-Жой Топиш</h1>
+      <p  id="hs">Россияда уй-жой эълонлари</p>
+    </div>
+    <div class="hdr-right">
+      <div class="lsw">
+        <button class="lbtn on" onclick="setL('uz')">УЗ</button>
+        <button class="lbtn"    onclick="setL('ru')">RU</button>
+      </div>
+      <button class="dbtn" id="dbtn" onclick="toggleDark()">🌙</button>
+    </div>
+  </div>
+
+  <div class="filters" id="fHouse">
+    <div class="tabs">
+      <div class="tab on" data-s="new"   onclick="setSort('house','new',this)"   id="hn_tn">🆕 Энг янги</div>
+      <div class="tab"    data-s="cheap" onclick="setSort('house','cheap',this)" id="hn_tc">💰 Арзонроқ</div>
+      <div class="tab"    data-s="exp"   onclick="setSort('house','exp',this)"   id="hn_te">💎 Қиммат</div>
+    </div>
+    <div class="rlbl" id="hn_rl">Вилоят / Шаҳар</div>
+    <div class="chips" id="hChips"></div>
+  </div>
+
+  <div class="filters" id="fJob" style="display:none">
+    <div class="tabs">
+      <div class="tab on" data-s="new"   onclick="setSort('job','new',this)"   id="jn_tn">🆕 Энг янги</div>
+      <div class="tab"    data-s="exp"   onclick="setSort('job','exp',this)"   id="jn_te">💰 Юқори маош</div>
+      <div class="tab"    data-s="cheap" onclick="setSort('job','cheap',this)" id="jn_tc">📉 Паст маош</div>
+    </div>
+    <div class="rlbl" id="jn_rl">Вилоят / Шаҳар</div>
+    <div class="chips" id="jChips"></div>
+  </div>
+
+  <div class="scrl" id="listHouse">
+    <div class="ldr"><div class="spin"></div><span>Юкланмоқда...</span></div>
+  </div>
+
+  <div class="scrl" id="listJob" style="display:none">
+    <div class="ldr"><div class="spin"></div><span>Юкланмоқда...</span></div>
+  </div>
+
+  <div class="form-wrap" id="formAd" style="display:none">
+    <div class="typesw">
+      <button class="typebtn on" id="typeHouseBtn" onclick="setAdType('house')">🏠 <span id="typeHouseLbl">Уй-жой</span></button>
+      <button class="typebtn"    id="typeJobBtn"   onclick="setAdType('job')">💼 <span id="typeJobLbl">Иш</span></button>
+    </div>
+    <div class="fgrp"><label id="lblTitle">Сарлавҳа</label><input type="text" id="adTitle" maxlength="80" placeholder="Мисол: 1 хонали квартира ижараси"></div>
+    <div class="fgrp"><label id="lblDesc">Тавсиф</label><textarea id="adDesc" maxlength="900" placeholder="Батафсил маълумот ёзинг..."></textarea></div>
+    <div class="fgrp"><label id="lblPrice">Нарх (₽)</label><input type="number" id="adPrice" placeholder="Мисол: 25000"></div>
+    <div class="fgrp"><label id="lblCity">Шаҳар</label>
+      <select id="adCity"></select>
+    </div>
+    <div class="fgrp"><label id="lblPhone">Телефон рақами</label><input type="tel" id="adPhone" placeholder="+7 999 123 45 67"></div>
+    <div class="fgrp"><label id="lblTg">Telegram username (ихтиёрий)</label><input type="text" id="adTg" placeholder="username"></div>
+    <button class="fsubmit" id="adSubmitBtn" onclick="submitAd()">📤 Юбориш</button>
+    <p class="fnote" id="adNote">Эълонингиз юборилгач, у модератор томонидан текширилади ва тасдиқлангандан сўнг ботда кўринади.</p>
+  </div>
+
+  <div class="navbar">
+    <button class="navbtn on" id="navHouse" onclick="switchTab('house')"><span class="ni">🏠</span><span id="navHouseLbl">Уй-жой</span></button>
+    <button class="navbtn"    id="navJob"   onclick="switchTab('job')"><span class="ni">💼</span><span id="navJobLbl">Иш</span></button>
+    <button class="navbtn"    id="navAd"    onclick="switchTab('ad')"><span class="ni">📢</span><span id="navAdLbl">Эълон бериш</span></button>
+  </div>
+</div>
+
+<div class="mover" id="mo" onclick="closeMo(event)">
+  <div class="mdl">
+    <div class="mhdl"></div>
+    <button class="mclose" onclick="closeMo()">✕</button>
+    <div id="mb"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CITIES = [
+  {r:"all",  uz:"🌍 Ҳаммаси",       ru:"🌍 Все"},
+  {r:"moskva", uz:"🏙 Москва",       ru:"🏙 Москва"},
+  {r:"spb",    uz:"🌉 Санкт-Петербург", ru:"🌉 Санкт-Петербург"},
+  {r:"novosibirsk", uz:"🏔 Новосибирск", ru:"🏔 Новосибирск"},
+  {r:"yekaterinburg", uz:"⚙️ Екатеринбург", ru:"⚙️ Екатеринбург"},
+  {r:"kazan", uz:"🕌 Қозон", ru:"🕌 Казань"},
+  {r:"krasnodar", uz:"☀️ Краснодар", ru:"☀️ Краснодар"},
+  {r:"tyumen", uz:"🛢 Тюмень", ru:"🛢 Тюмень"},
+  {r:"ufa", uz:"🌿 Уфа", ru:"🌿 Уфа"},
+  {r:"chelyabinsk", uz:"🏗 Челябинск", ru:"🏗 Челябинск"},
+  {r:"samara", uz:"🚀 Самара", ru:"🚀 Самара"},
+  {r:"omsk", uz:"🌾 Омск", ru:"🌾 Омск"},
+  {r:"krasnoyarsk", uz:"❄️ Красноярск", ru:"❄️ Красноярск"},
+  {r:"voronej", uz:"🌻 Воронеж", ru:"🌻 Воронеж"},
+  {r:"perm", uz:"🏞 Пермь", ru:"🏞 Пермь"},
+];
+
+const TX={
+  uz:{
+    hHt:"🏠 Уй-Жой Топиш",hHs:"Россияда уй-жой эълонлари",
+    jHt:"💼 Иш Топиш",jHs:"Россияда иш эълонлари",
+    aHt:"📢 Эълон бериш",aHs:"Уй-жой ёки иш эълонини жойлаштиринг",
+    tn:"🆕 Энг янги",hc:"💰 Арзонроқ",he:"💎 Қиммат",jc:"📉 Паст маош",je:"💰 Юқори маош",
+    rl:"Вилоят / Шаҳар",lt:"Юкланмоқда...",noH:"Бу вилоятда ҳозирча уй-жой эълони йўқ",
+    noJ:"Бу вилоятда ҳозирча иш эълони йўқ",er:"Маълумот юкланмади",
+    cl:"📞 Боғланиш",cm:"Қўнғироқ қилиш",ctg:"✈️ Telegram орқали ёзиш",
+    de:"Тавсиф",auH:"Эълон муаллифи",auJ:"Иш берувчи",
+    ij:"Ижара",so:"Сотиш",tolik:"Тўлиқ кун",yarim:"Ярим кун",nw:"Янги",
+    xn:"хона",qv:"қават",pm:" дақ. олдин",ph:" соат олдин",pd:" кун олдин",
+    dw:"⚠️ ДИҚҚАТ: ЭЛОНЛАРГА АДМИН ЖАВОБГАР ЭМАС! Барча маълумотлар учун жойловчи шахсан жавоб беради.",
+    navH:"Уй-жой",navJ:"Иш",navA:"Эълон бериш",
+    fType_h:"Уй-жой",fType_j:"Иш",
+    fTitle:"Сарлавҳа",fDesc:"Тавсиф",fPrice:"Нарх (₽)",fCity:"Шаҳар",fPhone:"Телефон рақами",
+    fTg:"Telegram username (ихтиёрий)",fSubmit:"📤 Юбориш",
+    fNote:"Эълонингиз юборилгач, у модератор томонидан текширилади ва тасдиқлангандан сўнг ботда кўринади.",
+    errTitle:"Илтимос, сарлавҳа киритинг!",errDesc:"Илтимос, тавсиф ёзинг!",errPhone:"Илтимос, телефон рақамини киритинг!",
+    sent:"✅ Эълонингиз юборилди! Модератор тасдиғидан сўнг кўринади.",
+    sending:"⏳ Юборилмоқда...",
+  },
+  ru:{
+    hHt:"🏠 Поиск жилья",hHs:"Объявления о жилье в России",
+    jHt:"💼 Поиск работы",jHs:"Вакансии в России",
+    aHt:"📢 Разместить объявление",aHs:"Разместите объявление о жилье или работе",
+    tn:"🆕 Новые",hc:"💰 Дешевле",he:"💎 Дороже",jc:"📉 Ниже зарплата",je:"💰 Выше зарплата",
+    rl:"Регион / Город",lt:"Загрузка...",noH:"В этом регионе нет объявлений о жилье",
+    noJ:"В этом регионе нет вакансий",er:"Не удалось загрузить",
+    cl:"📞 Связаться",cm:"Позвонить",ctg:"✈️ Написать в Telegram",
+    de:"Описание",auH:"Автор объявления",auJ:"Работодатель",
+    ij:"Аренда",so:"Продажа",tolik:"Полный день",yarim:"Неполный день",nw:"Новое",
+    xn:"комн.",qv:"эт.",pm:" мин. назад",ph:" ч. назад",pd:" дн. назад",
+    dw:"⚠️ ВНИМАНИЕ: АДМИНИСТРАЦИЯ НЕ НЕСЁТ ОТВЕТСТВЕННОСТИ ЗА ОБЪЯВЛЕНИЯ! За достоверность данных отвечает лично разместивший объявление.",
+    navH:"Жильё",navJ:"Работа",navA:"Разместить",
+    fType_h:"Жильё",fType_j:"Работа",
+    fTitle:"Заголовок",fDesc:"Описание",fPrice:"Цена (₽)",fCity:"Город",fPhone:"Номер телефона",
+    fTg:"Telegram username (необязательно)",fSubmit:"📤 Отправить",
+    fNote:"После отправки объявление проверяется модератором и появится в боте после одобрения.",
+    errTitle:"Пожалуйста, введите заголовок!",errDesc:"Пожалуйста, напишите описание!",errPhone:"Пожалуйста, введите номер телефона!",
+    sent:"✅ Объявление отправлено! Появится после проверки модератором.",
+    sending:"⏳ Отправка...",
+  }
+};
+
+const DEMO_HOUSE=[
+  {id:1,uz:"1 хонали квартира",ru:"1-комнатная квартира",t:"ijara",p:25000,c:"₽/ой",rm:1,ar:35,fl:5,tf:9,rg:"moskva",cuz:"Москва",cru:"Москва",adr:"Тушинская кўчаси, 15",duz:"Янги таъмирланган, барча жиҳозлар бор. Метро яқин.",dru:"Свежий ремонт, вся мебель. Рядом метро.",ph:"+7 999 123 45 67",au:"Уй эгаси",imgs:[],nw:true,dt:new Date().toISOString()},
+  {id:2,uz:"Хона ижараси",ru:"Аренда комнаты",t:"ijara",p:12000,c:"₽/ой",rm:1,ar:18,fl:3,tf:5,rg:"moskva",cuz:"Москва",cru:"Москва",adr:"Академическая, 7",duz:"3 хонали квартирадан 1 хона.",dru:"Комната в 3-к квартире.",ph:"+7 926 234 56 78",au:"Хона эгаси",imgs:[],nw:true,dt:new Date(Date.now()-3.6e6).toISOString()},
+  {id:3,uz:"2 хонали квартира",ru:"2-комнатная квартира",t:"ijara",p:40000,c:"₽/ой",rm:2,ar:56,fl:8,tf:12,rg:"spb",cuz:"Санкт-Петербург",cru:"Санкт-Петербург",adr:"Невский проспект, 100",duz:"Марказда. Балкон бор.",dru:"В центре. Балкон.",ph:"+7 812 345 67 89",au:"Агентлик",imgs:[],nw:false,dt:new Date(Date.now()-86.4e6).toISOString()},
+];
+
+const DEMO_JOB=[
+  {id:1,uz:"Қурилишда ишчи",ru:"Рабочий на стройке",t:"tolik",p:90000,c:"₽/ой",cat_uz:"Қурилиш",cat_ru:"Стройка",rg:"moskva",cuz:"Москва",cru:"Москва",adr:"Тушинская кўчаси, 15",duz:"Қурилиш объектида умумий ишчи керак.",dru:"Нужен разнорабочий на стройку.",ph:"+7 999 123 45 67",tg:"hr_moskva",au:"Қурилиш фирмаси",imgs:[],nw:true,dt:new Date().toISOString()},
+  {id:2,uz:"Курьер (доставка)",ru:"Курьер (доставка)",t:"yarim",p:55000,c:"₽/ой",cat_uz:"Доставка",cat_ru:"Доставка",rg:"moskva",cuz:"Москва",cru:"Москва",adr:"Марказий район",duz:"Велосипед/мопед билан етказиб бериш.",dru:"Доставка на велосипеде/мопеде.",ph:"+7 926 234 56 78",tg:"job_spb",au:"Доставка хизмати",imgs:[],nw:true,dt:new Date(Date.now()-3.6e6).toISOString()},
+];
+
+let lng="uz",dark=false,tab="house",adType="house";
+let state={
+  house:{all:[],filt:[],srt:"new",reg:"all"},
+  job:{all:[],filt:[],srt:"new",reg:"all"},
+};
+
+function safeGet(k){ try{ return window.localStorage.getItem(k); }catch(e){ return null; } }
+function safeSet(k,v){ try{ window.localStorage.setItem(k,v); }catch(e){ } }
+
+function S(v,fallback){ return (v===undefined||v===null||v==="") ? (fallback!==undefined?fallback:"—") : v; }
+function N(v){ const n=Number(v); return isFinite(n) ? n : 0; }
+function fmt(p,c){ try{ return N(p).toLocaleString("ru-RU")+" "+S(c,""); }catch(e){ return S(p,"—")+" "+S(c,""); } }
+function ago(dt){
+  try{
+    const T=TX[lng],s=(Date.now()-new Date(dt).getTime())/1000;
+    if(!isFinite(s)) return "";
+    if(s<3600)return Math.max(0,Math.floor(s/60))+T.pm;
+    if(s<86400)return Math.floor(s/3600)+T.ph;
+    return Math.floor(s/86400)+T.pd;
+  }catch(e){ return ""; }
+}
+function tt(h){ return S(h[lng], S(h.uz,"—")); }
+function cc(h){ return S(h["c"+lng], S(h.cuz,"")); }
+function dd(h){ return S(h["d"+lng], S(h.duz,"")); }
+function cat(h){ return S(h["cat_"+lng], S(h.cat_uz,"")); }
+
+function setL(l){
+  lng=l;
+  document.querySelectorAll(".lbtn").forEach(b=>b.classList.toggle("on",b.textContent.toLowerCase()===l));
+  renderChips();
+  applyStaticText();
+  applyF('house');applyF('job');
+}
+function toggleDark(){
+  dark=!dark;
+  document.body.classList.toggle("dk",dark);
+  document.getElementById("dbtn").textContent=dark?"☀️":"🌙";
+  safeSet("miniapp_dark",dark?"1":"0");
+}
+
+function applyStaticText(){
+  const T=TX[lng];
+  document.getElementById("hn_tn").textContent=T.tn;
+  document.getElementById("hn_tc").textContent=T.hc;
+  document.getElementById("hn_te").textContent=T.he;
+  document.getElementById("hn_rl").textContent=T.rl;
+  document.getElementById("jn_tn").textContent=T.tn;
+  document.getElementById("jn_tc").textContent=T.jc;
+  document.getElementById("jn_te").textContent=T.je;
+  document.getElementById("jn_rl").textContent=T.rl;
+  document.getElementById("navHouseLbl").textContent=T.navH;
+  document.getElementById("navJobLbl").textContent=T.navJ;
+  document.getElementById("navAdLbl").textContent=T.navA;
+  document.getElementById("typeHouseLbl").textContent=T.fType_h;
+  document.getElementById("typeJobLbl").textContent=T.fType_j;
+  document.getElementById("lblTitle").textContent=T.fTitle;
+  document.getElementById("lblDesc").textContent=T.fDesc;
+  document.getElementById("lblPrice").textContent=T.fPrice;
+  document.getElementById("lblCity").textContent=T.fCity;
+  document.getElementById("lblPhone").textContent=T.fPhone;
+  document.getElementById("lblTg").textContent=T.fTg;
+  document.getElementById("adSubmitBtn").textContent=T.fSubmit;
+  document.getElementById("adNote").textContent=T.fNote;
+  renderCitySelect();
+  updateHeader();
+}
+
+function switchTab(t){
+  tab=t;
+  document.getElementById("navHouse").classList.toggle("on",t==="house");
+  document.getElementById("navJob").classList.toggle("on",t==="job");
+  document.getElementById("navAd").classList.toggle("on",t==="ad");
+
+  document.getElementById("fHouse").style.display  = t==="house" ? "" : "none";
+  document.getElementById("fJob").style.display     = t==="job"   ? "" : "none";
+  document.getElementById("listHouse").style.display= t==="house" ? "" : "none";
+  document.getElementById("listJob").style.display  = t==="job"   ? "" : "none";
+  document.getElementById("formAd").style.display   = t==="ad"    ? "" : "none";
+  updateHeader();
+}
+function updateHeader(){
+  const T=TX[lng];
+  const h1=document.getElementById("ht"), hs=document.getElementById("hs");
+  if(tab==="house"){h1.textContent=T.hHt;hs.textContent=T.hHs;}
+  else if(tab==="job"){h1.textContent=T.jHt;hs.textContent=T.jHs;}
+  else{h1.textContent=T.aHt;hs.textContent=T.aHs;}
+}
+
+function setSort(kind,srt,el){
+  state[kind].srt=srt;
+  const bar = kind==="house" ? document.getElementById("fHouse") : document.getElementById("fJob");
+  bar.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));
+  el.classList.add("on");
+  applyF(kind);
+}
+function renderChips(){
+  ["hChips","jChips"].forEach(id=>{
+    const kind = id==="hChips" ? "house" : "job";
+    const wrap = document.getElementById(id);
+    wrap.innerHTML = CITIES.map(c=>`<div class="chip ${state[kind].reg===c.r?'on':''}" data-r="${c.r}">${S(c[lng],c.uz)}</div>`).join("");
+    wrap.querySelectorAll(".chip").forEach(ch=>{
+      ch.addEventListener("click",()=>{
+        wrap.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));
+        ch.classList.add("on");
+        state[kind].reg=ch.dataset.r;
+        applyF(kind);
+      });
+    });
+  });
+}
+function renderCitySelect(){
+  const sel=document.getElementById("adCity");
+  const cur=sel.value;
+  sel.innerHTML = CITIES.filter(c=>c.r!=="all").map(c=>`<option value="${c.r}">${S(c[lng],c.uz)}</option>`).join("");
+  if(cur) sel.value=cur;
+}
+
+const API_BASE="";
+
+async function loadAll(){
+  try{
+    if(API_BASE){
+      const tg=window.Telegram && window.Telegram.WebApp;
+      const rh=await fetch(API_BASE+"/api/houses",{headers:{"initData":(tg&&tg.initData)||""}});
+      const rj=await fetch(API_BASE+"/api/jobs",{headers:{"initData":(tg&&tg.initData)||""}});
+      const dh=await rh.json().catch(function(){return {};});
+      const dj=await rj.json().catch(function(){return {};});
+      state.house.all = Array.isArray(dh.houses) ? dh.houses : DEMO_HOUSE;
+      state.job.all   = Array.isArray(dj.jobs)   ? dj.jobs   : DEMO_JOB;
+    }else{
+      await new Promise(function(r){setTimeout(r,400);});
+      state.house.all = DEMO_HOUSE;
+      state.job.all   = DEMO_JOB;
+    }
+  }catch(e){
+    console.warn("load error, falling back to demo data:", e);
+    state.house.all = DEMO_HOUSE;
+    state.job.all   = DEMO_JOB;
+  }
+  applyF('house');
+  applyF('job');
+}
+
+function applyF(kind){
+  try{
+    let d=state[kind].all.slice();
+    const reg=state[kind].reg, srt=state[kind].srt;
+    if(reg && reg!=="all") d=d.filter(function(h){return h && h.rg===reg;});
+    if(srt==="new") d.sort(function(a,b){ return new Date(S(b&&b.dt,0)).getTime() - new Date(S(a&&a.dt,0)).getTime(); });
+    else if(srt==="cheap") d.sort(function(a,b){ return N(a&&a.p) - N(b&&b.p); });
+    else d.sort(function(a,b){ return N(b&&b.p) - N(a&&a.p); });
+    state[kind].filt=d;
+  }catch(e){
+    console.warn("filter error:",e);
+    state[kind].filt=state[kind].all||[];
+  }
+  if(kind==="house") renderHouseList(); else renderJobList();
+}
+
+function renderHouseList(){
+  const el=document.getElementById("listHouse"), T=TX[lng];
+  const filt=state.house.filt||[];
+  if(!filt.length){ el.innerHTML='<div class="empty"><div class="ico">🏠</div><p>'+T.noH+'</p></div>'; return; }
+  try{
+    el.innerHTML=filt.map(function(h){
+      h=h||{};
+      const imgs = Array.isArray(h.imgs) ? h.imgs : [];
+      const type = h.t==="sotish" ? "sotish" : "ijara";
+      return '<div class="card" onclick="openHouseMo(\''+String(h.id)+'\')">'
+        +'<div class="cimg">'
+        +(imgs.length ? '<img src="'+imgs[0]+'" loading="lazy" alt="">' : '<div class="noimg">🏠</div>')
+        +'<span class="bdg '+type+'">'+(type==="sotish"?T.so:T.ij)+'</span>'
+        +(h.nw ? '<span class="bnew">'+T.nw+'</span>' : '')
+        +(imgs.length>1 ? '<span class="icnt">📷 '+imgs.length+'</span>' : '')
+        +'<div class="price-ov">'+fmt(h.p,h.c)+'</div>'
+        +'</div>'
+        +'<div class="cbody">'
+        +'<div class="ctitle">'+tt(h)+'</div>'
+        +'<div class="cmeta">'
+        +'<span>🛏 <b>'+S(h.rm,"—")+' '+T.xn+'</b></span>'
+        +'<span>📐 <b>'+S(h.ar,"—")+' m²</b></span>'
+        +'<span>🏢 <b>'+S(h.fl,"—")+'/'+S(h.tf,"—")+'</b></span>'
+        +'</div>'
+        +'<div class="caddr">📍 '+cc(h)+(h.adr?(", "+h.adr):"")+'</div>'
+        +'<div class="cfoot">'
+        +'<span class="cauthor">👤 '+S(h.au,T.auH)+'</span>'
+        +'<span class="cdate">'+ago(h.dt)+'</span>'
+        +'</div>'
+        +'<button class="bcall" onclick="call(event,\''+S(h.ph,"")+'\')">'+T.cl+'</button>'
+        +'</div></div>';
+    }).join("");
+  }catch(e){
+    console.warn("renderHouseList error:",e);
+    el.innerHTML='<div class="empty"><div class="ico">⚠️</div><p>'+T.er+'</p></div>';
+  }
+}
+function openHouseMo(idStr){
+  const h=(state.house.filt||[]).find(function(x){return String(x&&x.id)===idStr;}); if(!h) return;
+  const T=TX[lng];
+  const imgs=Array.isArray(h.imgs)?h.imgs:[];
+  const type = h.t==="sotish" ? "sotish" : "ijara";
+  document.getElementById("mb").innerHTML=
+    (imgs.length?'<div class="mimgs">'+imgs.map(function(i){return '<img src="'+i+'" alt="">';}).join("")+'</div>':'<div style="text-align:center;font-size:68px;padding:22px 0">🏠</div>')
+    +'<span class="bdg '+type+'" style="position:static;display:inline-block;margin-bottom:10px">'+(type==="sotish"?T.so:T.ij)+'</span>'
+    +'<div class="mtitle">'+tt(h)+'</div>'
+    +'<div class="mprice">'+fmt(h.p,h.c)+'</div>'
+    +'<div class="mmeta">'
+    +'<span class="mtag">🛏 '+S(h.rm,"—")+' '+T.xn+'</span>'
+    +'<span class="mtag">📐 '+S(h.ar,"—")+' m²</span>'
+    +'<span class="mtag">🏢 '+S(h.fl,"—")+'/'+S(h.tf,"—")+' '+T.qv+'</span>'
+    +'</div>'
+    +'<div class="msub">📍 '+cc(h)+(h.adr?(", "+h.adr):"")+'</div>'
+    +'<div class="msec"><h3>'+T.de+'</h3><p>'+S(dd(h),"—")+'</p></div>'
+    +'<div class="msec"><h3>'+T.auH+'</h3><p>👤 '+S(h.au,T.auH)+' · '+ago(h.dt)+'</p></div>'
+    +'<button class="bcall" onclick="call(event,\''+S(h.ph,"")+'\')">📞 '+S(h.ph,"—")+' — '+T.cm+'</button>'
+    +'<div class="disc">'+T.dw+'</div>';
+  document.getElementById("mo").classList.add("open");
+}
+
+function renderJobList(){
+  const el=document.getElementById("listJob"), T=TX[lng];
+  const filt=state.job.filt||[];
+  if(!filt.length){ el.innerHTML='<div class="empty"><div class="ico">💼</div><p>'+T.noJ+'</p></div>'; return; }
+  try{
+    el.innerHTML=filt.map(function(h){
+      h=h||{};
+      const imgs = Array.isArray(h.imgs) ? h.imgs : [];
+      const type = h.t==="yarim" ? "yarim" : "tolik";
+      return '<div class="card" onclick="openJobMo(\''+String(h.id)+'\')">'
+        +'<div class="cimg">'
+        +(imgs.length ? '<img src="'+imgs[0]+'" loading="lazy" alt="">' : '<div class="noimg">💼</div>')
+        +'<span class="bdg '+type+'">'+(type==="yarim"?T.yarim:T.tolik)+'</span>'
+        +(h.nw ? '<span class="bnew">'+T.nw+'</span>' : '')
+        +(imgs.length>1 ? '<span class="icnt">📷 '+imgs.length+'</span>' : '')
+        +'<div class="price-ov">'+fmt(h.p,h.c)+'</div>'
+        +'</div>'
+        +'<div class="cbody">'
+        +'<div class="ctitle">'+tt(h)+'</div>'
+        +'<div class="cmeta"><span>🏷 <b>'+S(cat(h),"—")+'</b></span></div>'
+        +'<div class="caddr">📍 '+cc(h)+(h.adr?(", "+h.adr):"")+'</div>'
+        +'<div class="cfoot">'
+        +'<span class="cauthor">👤 '+S(h.au,T.auJ)+'</span>'
+        +'<span class="cdate">'+ago(h.dt)+'</span>'
+        +'</div>'
+        +'<button class="bcall" onclick="call(event,\''+S(h.ph,"")+'\')">'+T.cl+'</button>'
+        +'</div></div>';
+    }).join("");
+  }catch(e){
+    console.warn("renderJobList error:",e);
+    el.innerHTML='<div class="empty"><div class="ico">⚠️</div><p>'+T.er+'</p></div>';
+  }
+}
+function openJobMo(idStr){
+  const h=(state.job.filt||[]).find(function(x){return String(x&&x.id)===idStr;}); if(!h) return;
+  const T=TX[lng];
+  const imgs=Array.isArray(h.imgs)?h.imgs:[];
+  const type = h.t==="yarim" ? "yarim" : "tolik";
+  document.getElementById("mb").innerHTML=
+    (imgs.length?'<div class="mimgs">'+imgs.map(function(i){return '<img src="'+i+'" alt="">';}).join("")+'</div>':'<div style="text-align:center;font-size:68px;padding:22px 0">💼</div>')
+    +'<span class="bdg '+type+'" style="position:static;display:inline-block;margin-bottom:10px">'+(type==="yarim"?T.yarim:T.tolik)+'</span>'
+    +'<div class="mtitle">'+tt(h)+'</div>'
+    +'<div class="mprice">'+fmt(h.p,h.c)+'</div>'
+    +'<div class="mmeta"><span class="mtag">🏷 '+S(cat(h),"—")+'</span></div>'
+    +'<div class="msub">📍 '+cc(h)+(h.adr?(", "+h.adr):"")+'</div>'
+    +'<div class="msec"><h3>'+T.de+'</h3><p>'+S(dd(h),"—")+'</p></div>'
+    +'<div class="msec"><h3>'+T.auJ+'</h3><p>👤 '+S(h.au,T.auJ)+' · '+ago(h.dt)+'</p></div>'
+    +'<button class="bcall" onclick="call(event,\''+S(h.ph,"")+'\')">📞 '+S(h.ph,"—")+' — '+T.cm+'</button>'
+    +(h.tg?'<button class="btg" onclick="openTg(event,\''+h.tg+'\')">'+T.ctg+'</button>':"")
+    +'<div class="disc">'+T.dw+'</div>';
+  document.getElementById("mo").classList.add("open");
+}
+
+function closeMo(e){ if(!e || e.target===document.getElementById("mo")) document.getElementById("mo").classList.remove("open"); }
+function call(e,ph){ e.stopPropagation(); if(ph) window.location.href="tel:"+ph; }
+function openTg(e,user){
+  e.stopPropagation();
+  const tg=window.Telegram && window.Telegram.WebApp;
+  const url="https://t.me/"+user;
+  if(tg && typeof tg.openTelegramLink==="function") tg.openTelegramLink(url);
+  else window.open(url,"_blank");
+}
+
+function setAdType(t){
+  adType=t;
+  document.getElementById("typeHouseBtn").classList.toggle("on",t==="house");
+  document.getElementById("typeJobBtn").classList.toggle("on",t==="job");
+}
+function showToast(msg){
+  const el=document.getElementById("toast");
+  el.textContent=msg;
+  el.classList.add("show");
+  setTimeout(function(){el.classList.remove("show");},3200);
+}
+function submitAd(){
+  const T=TX[lng];
+  const title = (document.getElementById("adTitle").value||"").trim();
+  const desc  = (document.getElementById("adDesc").value||"").trim();
+  const price = (document.getElementById("adPrice").value||"").trim();
+  const city  = document.getElementById("adCity").value;
+  const phone = (document.getElementById("adPhone").value||"").trim();
+  const tgU   = (document.getElementById("adTg").value||"").trim();
+
+  if(!title){ showToast(T.errTitle); return; }
+  if(!desc){ showToast(T.errDesc); return; }
+  if(!phone){ showToast(T.errPhone); return; }
+
+  const payload={
+    action:"submit_ad",
+    ad_type: adType,
+    title: title, description:desc,
+    price: price ? N(price) : null,
+    city: city,
+    phone: phone,
+    telegram: tgU,
+    lang: lng,
+  };
+
+  const tg=window.Telegram && window.Telegram.WebApp;
+  try{
+    if(tg && typeof tg.sendData==="function"){
+      showToast(T.sending);
+      tg.sendData(JSON.stringify(payload));
+      setTimeout(function(){ if(typeof tg.close==="function") tg.close(); },600);
+    }else{
+      console.log("AD SUBMIT (no Telegram context):", payload);
+      showToast(T.sent);
+    }
+  }catch(e){
+    console.warn("submitAd error:",e);
+    showToast(T.sent);
+  }
+}
+
+function initTelegram(){
+  try{
+    const tg=window.Telegram && window.Telegram.WebApp;
+    if(!tg) return;
+    if(tg.ready) tg.ready();
+    if(tg.expand) tg.expand();
+    if(typeof tg.requestFullscreen==="function"){ try{ tg.requestFullscreen(); }catch(e){} }
+    if(typeof tg.disableVerticalSwipes==="function"){ try{ tg.disableVerticalSwipes(); }catch(e){} }
+    if(typeof tg.enableFullscreen==="function"){ try{ tg.enableFullscreen(); }catch(e){} }
+    if(tg.colorScheme==="dark" && !dark) toggleDark();
+    document.addEventListener("touchmove",function(e){
+      if(e.target.closest(".scrl")||e.target.closest(".mimgs")||e.target.closest(".mdl")||e.target.closest(".form-wrap"))return;
+      e.preventDefault();
+    },{passive:false});
+
+    try{
+      const params=new URLSearchParams(window.location.search);
+      const startTab=params.get("tab");
+      if(startTab==="job"||startTab==="ad"||startTab==="house") switchTab(startTab);
+    }catch(e){}
+  }catch(e){
+    console.warn("Telegram WebApp init error:",e);
+  }
+}
+
+(function init(){
+  if(safeGet("miniapp_dark")==="1") toggleDark();
+  renderChips();
+  renderCitySelect();
+  applyStaticText();
+  initTelegram();
+  loadAll();
+})();
+</script>
+</body>
+</html>
